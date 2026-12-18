@@ -926,6 +926,12 @@ EVENTS: dict[int, dict[str, Alert | AlertCallbackType]] = {
     ET.NO_ENTRY: NoEntryAlert("Cruise Fault: Restart the Car"),
   },
 
+  EventName.cameraUnavailable: {
+    ET.IMMEDIATE_DISABLE: ImmediateDisableAlert("Camera is not available due to poor condition"),
+    ET.PERMANENT: NormalPermanentAlert("Camera is not available due to poor condition"),
+    ET.NO_ENTRY: NoEntryAlert("Camera is not available due to poor condition"),
+  },
+
   EventName.espActive: {
     ET.SOFT_DISABLE: soft_disable_alert("Electronic Stability Control Active"),
     ET.NO_ENTRY: NoEntryAlert("Electronic Stability Control Active"),

@@ -135,6 +135,8 @@ class CarEvents:
       events.add(EventName.accFaulted)
     if CS.carNotReady:
       events.add(EventName.carNotReady)
+    if CS.cameraUnavailable:
+      events.add(EventName.cameraUnavailable)
     if CS.steeringPressed:
       events.add(EventName.steerOverride)
     if CS.steeringDisengage and not CS_prev.steeringDisengage:
