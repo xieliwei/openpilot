@@ -181,6 +181,11 @@ class WifiManager:
   def set_ipv4_forward(self, enabled: bool):
     self._ipv4_forward = enabled
 
+  def set_internet_sharing(self, enabled: bool):
+    self._ipv4_forward = enabled
+    if self.is_tethering_active():  # the daemon reads it when the hotspot starts
+      self.set_tethering_active(True)
+
   def connect_to_network(self, ssid: str, password: str, hidden: bool = False):
     self._request("connect", ssid, password, hidden, ssid=ssid, connected=False, ip="", hotspot=False, wrong_password="")
 
